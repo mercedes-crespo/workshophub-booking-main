@@ -99,11 +99,6 @@
   color: var(--color-text);
 }
 
-.spots-left {
-  color: #16a34a;
-  font-weight: 500;
-}
-
 .session-card__registration {
   display: flex;
   flex-direction: column;

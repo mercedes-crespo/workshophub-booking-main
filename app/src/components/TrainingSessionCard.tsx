@@ -4,6 +4,8 @@ import './TrainingSessionCard.css'
 
 const API_BASE = import.meta.env.VITE_API_URL || ''
 
+const LOW_SPOTS_THRESHOLD = 3
+
 interface Props {
   session: TrainingSession
   onRegistered: () => void
@@ -37,6 +39,7 @@ function deliveryModeLabel(mode: string): string {
 function TrainingSessionCard({ session, onRegistered }: Props) {
   const spotsLeft = session.capacity - session.registered
   const isFull = spotsLeft <= 0
+  const isLow = !isFull && spotsLeft <= LOW_SPOTS_THRESHOLD
 
   const [showForm, setShowForm] = useState(false)
   const [name, setName] = useState('')
@@ -105,6 +108,11 @@ function TrainingSessionCard({ session, onRegistered }: Props) {
         <span className={`session-badge session-badge--${session.deliveryMode}`}>
           {deliveryModeLabel(session.deliveryMode)}
         </span>
+        {isLow && (
+          <span className="session-badge session-badge--full" role="status">
+            Only {spotsLeft} {spotsLeft === 1 ? 'spot' : 'spots'} left!
+          </span>
+        )}
         {isFull && <span className="session-badge session-badge--full">Full</span>}
       </div>
 
@@ -128,12 +136,6 @@ function TrainingSessionCard({ session, onRegistered }: Props) {
           <span className="meta-label">Capacity</span>
           <span className="meta-value">
             {session.registered} / {session.capacity} registered
-            {!isFull && (
-              <span className="spots-left">
-                {' '}
-                ({spotsLeft} spot{spotsLeft !== 1 ? 's' : ''} left)
-              </span>
-            )}
           </span>
         </div>
       </div>
