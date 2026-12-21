@@ -44,7 +44,7 @@ export async function createRegistration(sessionId: number, name: string, email:
       throw { status: 409, error: 'Training session is full' }
     }
 
-    return tx.registration.create({
+    const registration = await tx.registration.create({
       data: {
         sessionId,
         name: trimmedName,
@@ -52,5 +52,14 @@ export async function createRegistration(sessionId: number, name: string, email:
         status: 'registered',
       },
     })
+
+    // Read the counter inside the transaction so the confirmation reflects this
+    // registration even when other registrations happen concurrently.
+    const updatedSession = await tx.trainingSession.findUniqueOrThrow({
+      where: { id: sessionId },
+      select: { id: true, capacity: true, registered: true },
+    })
+
+    return { ...registration, session: updatedSession }
   })
 }
