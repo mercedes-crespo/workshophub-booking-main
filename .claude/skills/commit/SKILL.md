@@ -66,11 +66,13 @@ Format:
 <type>(<optional scope>): WH-<number> <subject>
 ```
 
-- Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`
+- Types: `feat`, `fix`, `bug`, `chore` only. The message must start with one of them (team norm 4 in `CLAUDE.md`).
 - Scope: `api` or `app` when only that package changes; otherwise leave it out
+- The Jira number comes first in the description, right after the type, as a prefix of the subject.
 - Subject: imperative, starts in lowercase, no final period
 - First line: 72 characters or fewer
 - Add a body only when the reason for the change is not obvious
+- Do not add `Co-Authored-By` or other Claude attribution lines. The commit carries only the user's identity.
 
 Example: `feat(app): WH-2 show session capacity as a fraction`
 
