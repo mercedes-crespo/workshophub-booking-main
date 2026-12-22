@@ -1,7 +1,7 @@
 ---
 description: Kick off a Jira story - read it, move it to In Progress, save it to ./stories, and create its branch
 argument-hint: WH-<number>
-allowed-tools: AskUserQuestion, Bash, mcp__atlassian__getJiraIssue, mcp__atlassian__addCommentToJiraIssue
+allowed-tools: AskUserQuestion, Bash, mcp__atlassian__getJiraIssue, mcp__atlassian__addCommentToJiraIssue, mcp__atlassian__getTransitionsForJiraIssue, mcp__atlassian__transitionJiraIssue
 ---
 
 Kick off this Jira issue for WorkshopHub: `$ARGUMENTS`
@@ -45,13 +45,13 @@ Use this structure:
 
 ## Story metadata
 
-| Field | Value |
-| --- | --- |
-| Issue | WH-{id} |
-| URL | {issue URL} |
-| Status | {current status} |
+| Field           | Value               |
+| --------------- | ------------------- |
+| Issue           | WH-{id}             |
+| URL             | {issue URL}         |
+| Status          | {current status}    |
 | Type / Priority | {type} / {priority} |
-| Branch | `wh-{id}-{desc}` |
+| Branch          | `wh-{id}-{desc}`    |
 
 ## Summary
 
